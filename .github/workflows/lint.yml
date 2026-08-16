@@ -29,7 +29,9 @@ jobs:
           git ls-files --stage nexus-hosts-proof | tee symlink-index.txt
           readlink nexus-hosts-proof | tee symlink-target.txt
       - name: Full public-spec lint
-        run: pod spec lint NexusCocoaSymlinkProof.podspec --verbose --no-ansi 2>&1 | tee full-lint.txt
+        run: |
+          set -o pipefail
+          pod spec lint NexusCocoaSymlinkProof.podspec --verbose --no-ansi 2>&1 | tee full-lint.txt
       - name: Canonical JSON
         run: pod ipc spec NexusCocoaSymlinkProof.podspec > NexusCocoaSymlinkProof.podspec.json
       - uses: actions/upload-artifact@v4
