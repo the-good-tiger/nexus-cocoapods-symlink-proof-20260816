@@ -1,0 +1,46 @@
+name: Full CocoaPods lint
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - '1.0.0'
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Install pinned CocoaPods
+        run: gem install cocoapods --version 1.17.0 --no-document
+      - name: Record environment
+        run: |
+          pod --version | tee cocoapods-version.txt
+          xcodebuild -version | tee xcode-version.txt
+          git ls-files --stage nexus-hosts-proof | tee symlink-index.txt
+          readlink nexus-hosts-proof | tee symlink-target.txt
+      - name: Full public-spec lint
+        run: pod spec lint NexusCocoaSymlinkProof.podspec --verbose --no-ansi 2>&1 | tee full-lint.txt
+      - name: Canonical JSON
+        run: pod ipc spec NexusCocoaSymlinkProof.podspec > NexusCocoaSymlinkProof.podspec.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cocoapods-prerequisite-proof
+          if-no-files-found: error
+          path: |
+            cocoapods-version.txt
+            xcode-version.txt
+            symlink-index.txt
+            symlink-target.txt
+            full-lint.txt
+            NexusCocoaSymlinkProof.podspec.json
