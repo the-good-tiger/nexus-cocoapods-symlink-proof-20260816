@@ -1,6 +1,6 @@
 Pod::Spec.new do |spec|
   spec.name = 'NexusCocoaSymlinkProof'
-  spec.version = '1.0.0'
+  spec.version = '1.0.1'
   spec.summary = 'Harmless Nexus CocoaPods symlink handling validation fixture.'
   spec.description = 'Minimal Objective-C pod used only to validate package-proxy symlink handling with a non-secret operating-system file.'
   spec.homepage = 'https://github.com/the-good-tiger/nexus-cocoapods-symlink-proof-20260816'

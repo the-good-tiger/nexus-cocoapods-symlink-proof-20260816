@@ -1,4 +1,5 @@
 #import "NexusCocoaSymlinkProof.h"
 
-double NexusCocoaSymlinkProofVersionNumber = 1.0;
-const unsigned char NexusCocoaSymlinkProofVersionString[] = "1.0.0";
+NSString *NexusCocoaSymlinkProofMessage(void) {
+  return @"harmless symlink validation fixture";
+}
